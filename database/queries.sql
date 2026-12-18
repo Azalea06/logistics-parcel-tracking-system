@@ -13,6 +13,17 @@ SELECT tracking_number, weight_kg
 FROM parcels
 WHERE weight_kg BETWEEN 1 AND 3;
 
+-- Find customers whose names start with S.
+SELECT full_name
+FROM customers
+WHERE full_name LIKE 'S%';
+
+
+-- Find customers whose names start with s, ignoring case.
+SELECT full_name
+FROM customers
+WHERE full_name ILIKE 's%';
+
 
 -- Find customer names starting with M or S.
 SELECT full_name

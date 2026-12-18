@@ -20,7 +20,9 @@ CREATE TABLE employees (
     manager_id INTEGER REFERENCES employees(employee_id),
     full_name VARCHAR(100) NOT NULL,
     position VARCHAR(50) NOT NULL,
-    email VARCHAR(150) UNIQUE
+    email VARCHAR(150) UNIQUE,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL
 );
 
 CREATE TABLE parcels (

@@ -14,14 +14,26 @@ VALUES
     ('Newark Airport Branch', 'Newark', 'Newark, New Jersey'),
     ('Canadian Wilderness Station', 'Northern Canada', 'Northern Canada');
 
+
 -- Employees
--- Azalea is the branch manager. The other three employees (my friends) report to her.
-INSERT INTO employees (branch_id, manager_id, full_name, position, email)
+-- Azalea is the branch manager. The other three employees report to her.
+-- Temporary password hashes are replaced by setup_employees.py.
+
+INSERT INTO employees (
+    branch_id,
+    manager_id,
+    full_name,
+    position,
+    email,
+    username,
+    password_hash
+)
 VALUES
-    (1, NULL, 'Azalea Turarbekova', 'Branch Manager', 'ta13140@example.com'),
-    (1, 1, 'Aktan Muratov', 'Parcel Clerk', 'aktan@example.com'),
-    (2, 1, 'Medina Muratova', 'Airport Clerk', 'medina@example.com'),
-    (3, 1, 'Adilia Kambarova', 'Branch Clerk', 'adilia@example.com');
+    (1, NULL, 'Azalea Turarbekova', 'Branch Manager', 'ta13140@example.com', 'azalea', 'TEMPORARY'),
+    (1, 1, 'Aktan Muratov', 'Parcel Clerk', 'aktan@example.com', 'aktan', 'TEMPORARY'),
+    (2, 1, 'Medina Muratova', 'Airport Clerk', 'medina@example.com', 'medina', 'TEMPORARY'),
+    (3, 1, 'Adilia Kambarova', 'Branch Clerk', 'adilia@example.com', 'adilia', 'TEMPORARY');
+
 
 -- Parcels
 INSERT INTO parcels (

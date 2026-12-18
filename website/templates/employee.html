@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Employee Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="employee-header">
+      <h1>Logistics Parcel Tracking System</h1>
+      <p>Employee Dashboard</p>
+    </div>
+
+    <main class="employee-container">
+      <section class="employee-welcome">
+        <div>
+          <h2>Welcome, {{ session["employee_name"] }}!</h2>
+          <p>
+            You are logged in as <strong>{{ session["position"] }}</strong>.
+          </p>
+        </div>
+
+        <a class="logout-button" href="{{ url_for('employee_logout') }}">
+          Logout
+        </a>
+      </section>
+
+      <section class="employee-actions">
+        {% if session["position"] in ["Branch Manager", "Parcel Clerk"] %}
+        <a class="primary-button" href="{{ url_for('create_parcel') }}">
+          + Create New Parcel
+        </a>
+        {% endif %}
+      </section>
+
+      <section class="parcels-section">
+        <div class="section-heading">
+          <h2>All Parcels</h2>
+          <p>Manage and monitor parcel deliveries.</p>
+        </div>
+
+        <div class="table-container">
+          <table class="parcels-table">
+            <thead>
+              <tr>
+                <th>Tracking Number</th>
+                <th>Current Status</th>
+                <th>Registration Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for parcel in parcels %}
+              <tr>
+                <td><strong>{{ parcel[1] }}</strong></td>
+                <td>
+                  <span class="status-label">{{ parcel[2] }}</span>
+                </td>
+                <td>{{ parcel[3] }}</td>
+                <td>
+                  {% if can_update[parcel[0]] %}
+                  <a
+                    class="update-link"
+                    href="{{ url_for('update_parcel_status', parcel_id=parcel[0]) }}"
+                  >
+                    Update Status
+                  </a>
+                  {% else %}
+                  <span class="no-action">No available updates</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="empty-table">
+                  No parcels have been registered yet.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="back-home">
+        <a href="/">Back to Home</a>
+      </div>
+    </main>
+  </body>
+</html>

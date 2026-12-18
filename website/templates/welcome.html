@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Logistics Parcel Tracking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #f3e8d8;
+        color: #493528;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        padding: 75px 20px 35px;
+      }
+
+      header h1 {
+        color: #24364b;
+        font-size: 38px;
+        margin: 0 0 15px;
+      }
+
+      header p {
+        font-size: 17px;
+        color: #66584d;
+        margin: 0;
+      }
+
+      main {
+        width: 90%;
+        max-width: 950px;
+        margin: 35px auto;
+        flex: 1;
+      }
+
+      .section-title {
+        text-align: center;
+        color: #24364b;
+        font-size: 25px;
+        margin-bottom: 35px;
+      }
+
+      .role-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .role-card {
+        background-color: #ffffff;
+        border: 2px solid #d7c4ac;
+        border-radius: 15px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(73, 53, 40, 0.08);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .role-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 22px rgba(73, 53, 40, 0.14);
+      }
+
+      .role-card h3 {
+        color: #24364b;
+        font-size: 24px;
+        margin: 0 0 15px;
+      }
+
+      .role-card p {
+        color: #66584d;
+        font-size: 15px;
+        line-height: 1.7;
+        min-height: 75px;
+        margin-bottom: 25px;
+      }
+
+      .role-button {
+        display: inline-block;
+        background-color: #24364b;
+        color: white;
+        text-decoration: none;
+        padding: 14px 25px;
+        border-radius: 7px;
+        font-weight: bold;
+        transition: background-color 0.2s;
+      }
+
+      .role-button:hover {
+        background-color: #354d68;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #857363;
+        font-size: 13px;
+      }
+
+      @media (max-width: 650px) {
+        header {
+          padding-top: 45px;
+        }
+
+        header h1 {
+          font-size: 29px;
+        }
+
+        .role-container {
+          grid-template-columns: 1fr;
+        }
+
+        .role-card {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Logistics Parcel Tracking System</h1>
+      <p>Your parcels, tracked every step of the way.</p>
+    </header>
+
+    <main>
+      <h2 class="section-title">How would you like to continue?</h2>
+
+      <div class="role-container">
+        <div class="role-card">
+          <h3>Customer</h3>
+          <p>
+            Track your parcel, check its current status and follow its delivery
+            journey.
+          </p>
+          <a class="role-button" href="/customer"> Continue as Customer </a>
+        </div>
+
+        <div class="role-card">
+          <h3>Employee</h3>
+          <p>
+            Access the employee dashboard, manage parcels and update delivery
+            statuses.
+          </p>
+          <a class="role-button" href="/employee/login">
+            Continue as Employee
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer>Logistics Parcel Tracking System</footer>
+  </body>
+</html>

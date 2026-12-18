@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Logistics Parcel Tracking</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Logistics Parcel Tracking System</h1>
+    <p>Track your parcel without a headache.</p>
+
+    <div class="tracking-box">
+      <h2>Track your parcel</h2>
+
+      <form action="/track" method="POST">
+        <input
+          type="text"
+          name="tracking_number"
+          placeholder="Enter your tracking number"
+          required
+        />
+
+        <button type="submit">Track</button>
+      </form>
+    </div>
+
+    {% if searched %}
+    <div class="result-box">
+      {% if parcel %}
+      <h2>Parcel found!</h2>
+
+      <p>Tracking number: <strong>{{ parcel[0] }}</strong></p>
+      <p>Current status: <strong>{{ parcel[1] }}</strong></p>
+
+      <div class="history-section">
+        <h3>Tracking History</h3>
+
+        {% for event in history %}
+        <div class="history-item">
+          {% if event[3] and event[3].startswith('MANAGER_CORRECTION: ') %}
+          <p><strong>{{ event[0] }}</strong></p>
+          <p><strong>Status corrected by Branch Manager</strong></p>
+          <p>{{ event[1].strftime('%d %B %Y, %H:%M') }}</p>
+          <p>{{ event[2] or 'Location not specified' }}</p>
+          <p>Reason: {{ event[3].replace('MANAGER_CORRECTION: ', '') }}</p>
+
+          {% else %}
+          <p><strong>{{ event[0] }}</strong></p>
+          <p>{{ event[1].strftime('%d %B %Y, %H:%M') }}</p>
+          <p>{{ event[2] or 'Location not specified' }}</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <h2>Parcel not found</h2>
+      <p>Please check your tracking number and try again.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div style="text-align: center; margin: 25px">
+      <a href="/">Back to Home</a>
+    </div>
+  </body>
+</html>

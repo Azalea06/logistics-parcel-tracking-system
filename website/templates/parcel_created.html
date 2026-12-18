@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Parcel Created Successfully</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Parcel Registered Successfully!</h1>
+
+    <div class="result-box">
+      <h2>Your parcel has been created.</h2>
+
+      <p>Internal Parcel ID:</p>
+      <h3>{{ parcel_id }}</h3>
+
+      <p>Tracking Number:</p>
+      <h2>{{ tracking_number }}</h2>
+
+      <p>Initial Status: <strong>Registered</strong></p>
+
+      <p>Please save the tracking number to track this parcel later.</p>
+
+      <br />
+
+      <a href="{{ url_for('create_parcel') }}">Create Another Parcel</a>
+
+      <br /><br />
+
+      <a href="{{ url_for('employee_dashboard') }}">Back to Dashboard</a>
+    </div>
+  </body>
+</html>

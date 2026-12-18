@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Create New Parcel</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Create New Parcel</h1>
+    <p>Register a new parcel in the logistics system.</p>
+
+    <div class="tracking-box">
+      {% if error %}
+      <p class="error-message">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST">
+        <label for="sender">Sender</label>
+        <br /><br />
+        <select name="sender" id="sender" required>
+          <option value="">Select sender</option>
+          {% for customer in customers %}
+          <option value="{{ customer[0] }}">{{ customer[1] }}</option>
+          {% endfor %}
+        </select>
+
+        <br /><br />
+
+        <label for="recipient">Recipient</label>
+        <br /><br />
+        <select name="recipient" id="recipient" required>
+          <option value="">Select recipient</option>
+          {% for customer in customers %}
+          <option value="{{ customer[0] }}">{{ customer[1] }}</option>
+          {% endfor %}
+        </select>
+
+        <br /><br />
+
+        <label for="destination">Destination Branch</label>
+        <br /><br />
+        <select name="destination" id="destination" required>
+          <option value="">Select destination</option>
+          {% for branch in branches %} {% if branch[0] != session["branch_id"]
+          %}
+          <option value="{{ branch[0] }}">
+            {{ branch[1] }} — {{ branch[2] }}
+          </option>
+          {% endif %} {% endfor %}
+        </select>
+
+        <br /><br />
+
+        <label for="weight">Weight (kg)</label>
+        <br /><br />
+        <input
+          type="number"
+          name="weight"
+          id="weight"
+          min="0.01"
+          step="0.01"
+          placeholder="Enter parcel weight"
+          required
+        />
+
+        <br /><br />
+
+        <button type="submit">Register Parcel</button>
+      </form>
+
+      <br />
+      <a href="{{ url_for('employee_dashboard') }}"> Back to Dashboard </a>
+    </div>
+  </body>
+</html>

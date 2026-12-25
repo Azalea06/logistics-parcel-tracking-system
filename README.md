@@ -165,6 +165,12 @@ These files create the tables and add the initial data.
 
 Run them on a new, empty database.
 
+**Note about parcels.csv:**
+
+The `parcels.csv` file is included separately for the data import exercise. It is not required for the initial database setup.
+
+The initial sample data is already added by `insert_data.sql`. Do not import the CSV file into an already populated parcels table, as this may cause duplicate data.
+
 ### Step 5. Set Environment Variables
 
 Enter your PostgreSQL username and password in the terminal:

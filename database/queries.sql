@@ -443,6 +443,7 @@ FROM parcels;
 
 -- Count selected statuses per branch.
 SELECT
+    branches.branch_id,
     branches.branch_name,
     SUM(CASE WHEN parcels.current_status = 'Registered' THEN 1 ELSE 0 END) AS registered,
     SUM(CASE WHEN parcels.current_status = 'In Transit' THEN 1 ELSE 0 END) AS in_transit,
@@ -450,12 +451,13 @@ SELECT
 FROM branches
 LEFT JOIN parcels
     ON branches.branch_id = parcels.origin_branch_id
-GROUP BY branches.branch_name
-ORDER BY branches.branch_name;
+GROUP BY branches.branch_id, branches.branch_name
+ORDER BY branches.branch_id;
 
 -- Unpivot the previous report with UNION ALL.
 WITH branch_status_counts AS (
     SELECT
+        branches.branch_id,
         branches.branch_name,
         SUM(CASE WHEN parcels.current_status = 'Registered' THEN 1 ELSE 0 END) AS registered,
         SUM(CASE WHEN parcels.current_status = 'In Transit' THEN 1 ELSE 0 END) AS in_transit,
@@ -463,17 +465,22 @@ WITH branch_status_counts AS (
     FROM branches
     LEFT JOIN parcels
         ON branches.branch_id = parcels.origin_branch_id
-    GROUP BY branches.branch_name
+    GROUP BY branches.branch_id, branches.branch_name
 )
-SELECT branch_name, 'Registered' AS status, registered AS parcel_count
+SELECT branch_id, branch_name, 'Registered' AS status, registered AS parcel_count
 FROM branch_status_counts
+
 UNION ALL
-SELECT branch_name, 'In Transit', in_transit
+
+SELECT branch_id, branch_name, 'In Transit', in_transit
 FROM branch_status_counts
+
 UNION ALL
-SELECT branch_name, 'Delivered', delivered
+
+SELECT branch_id, branch_name, 'Delivered', delivered
 FROM branch_status_counts
-ORDER BY branch_name, status;
+
+ORDER BY branch_id, status;
 
 -- Show status counts on every parcel row.
 SELECT
@@ -490,9 +497,11 @@ ORDER BY
     CASE current_status
         WHEN 'Registered' THEN 1
         WHEN 'In Transit' THEN 2
-        WHEN 'Arrived at Destination Branch' THEN 3
-        WHEN 'Out for Delivery' THEN 4
-        WHEN 'Delivered' THEN 5
+        WHEN 'Arrived at Airport' THEN 3
+        WHEN 'Departed from Airport' THEN 4
+        WHEN 'Arrived at Destination Branch' THEN 5
+        WHEN 'Out for Delivery' THEN 6
+        WHEN 'Delivered' THEN 7
     END;
 
 -- Show the planned query execution.

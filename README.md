@@ -81,22 +81,21 @@ Every status change is saved in the `tracking_history` table.
 
 ## 7. Project Structure
 
-## 7. Project Structure
-
-The project is organized into two main folders: `database` and `website`.
-
 ```text
 logistics-parcel-tracking-system/
 │
 ├── database/                  # SQL scripts and sample data
 │   ├── create_tables.sql      # Creates database tables
-│   ├── insert_data.sql        # Inserts initial sample data
+│   ├── insert_data.sql        # Inserts sample data
 │   ├── parcels.csv            # Parcel data for import
-│   ├── queries.sql             # SQL queries from Labs 12–15
+│   ├── queries.sql            # SQL queries from Labs 12–15
 │   └── transactions.sql       # Transaction examples from Lab 16
 │
+├── security/                  # SQL Injection demonstration
+│   ├── README.md              # Demonstration explanation
+│   └── sql_injection_demo.py  # Vulnerable and protected queries
+│
 ├── website/                   # Flask web application
-│   │
 │   ├── static/
 │   │   └── style.css          # Website styles
 │   │
@@ -115,12 +114,10 @@ logistics-parcel-tracking-system/
 │
 ├── .gitignore                 # Files excluded from Git
 ├── ORACLE.pdf                 # Oracle certificate
-├── README.md                  # Project documentation
-├── requirements.txt           # Python dependencies
-└── logistics-db.png           # Database diagram
+├── README.md                  # Main project documentation
+├── logistics-db.png           # Database diagram
+└── requirements.txt           # Python dependencies
 ```
-
-
 
 ## 8. How to Run the Project
 
@@ -239,16 +236,21 @@ Examples can be found in the SQL files inside the `database` folder.
 
 ## 10. Security
 
-The project uses several basic security methods:
+The project uses several methods to protect the application and database:
 
-- Parameterized SQL queries to protect against SQL injection.
-- Password hashing to avoid storing plain-text passwords.
-- Login sessions for employees.
-- Different permissions for different employee roles.
-- Environment variables to store database credentials and secret keys.
+- **SQL Injection Protection:** Parameterized SQL queries are used to keep user input separate from SQL commands.
+- **Password Hashing:** Werkzeug is used to hash and check employee passwords.
+- **Employee Authentication:** Employees must log in to access their accounts.
+- **Role-Based Access Control:** Each employee has different permissions based on their position.
+- **Environment Variables:** Database credentials and the Flask secret key are stored in environment variables.
 
----
+### SQL Injection Demonstration
 
-**Project:** Logistics and Parcel Tracking System  
-**Course:** Database  
-**Database:** PostgreSQL
+A separate demonstration is included in the `security` folder.
+
+It shows:
+- How SQL Injection can bypass a login check when user input is added directly to an SQL query.
+- How parameterized queries prevent the demonstrated attack.
+- The difference between vulnerable and protected SQL queries.
+
+The demonstration uses a separate test database named `sql_injection_demo` and does not modify the main project database.
